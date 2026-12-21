@@ -4,7 +4,7 @@
     "name": "MaikelBruin"
   },
   "metadata": {
-    "description": "Generic, reusable AI components for Claude Code: skills, plugins and more."
+    "description": "Generic, reusable AI components for Claude Code: skills, plugins and more, plus suggested third-party plugins."
   },
   "plugins": [
     {
@@ -12,6 +12,16 @@
       "source": "./plugins/test-automation",
       "description": "Skills that assist testing efforts, such as triaging the failures of an Allure test report.",
       "category": "testing"
+    },
+    {
+      "name": "superpowers",
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers"
+      },
+      "description": "Suggested, third-party (obra/superpowers, MIT): core skills library with TDD, systematic debugging, brainstorming, planning and code-review workflows.",
+      "category": "development",
+      "homepage": "https://github.com/obra/superpowers"
     }
   ]
 }

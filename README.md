@@ -18,6 +18,19 @@ Use the components as they are, or treat this repo as a reference for writing yo
 Each plugin has its own `README.md`, and each skill has a `README.md` with prerequisites, settings and a first-run
 checklist.
 
+## Suggested skills
+
+Third-party skills worth installing alongside these components, for example from the [skills.sh](https://skills.sh)
+directory. They are not copied into this repo: the marketplace entries point to the upstream repositories, so you always
+get the upstream version, under the upstream license.
+
+| Skill set | What it contains | Claude Code | Other agents |
+| --- | --- | --- | --- |
+| [`superpowers`](https://github.com/obra/superpowers) (MIT) | Core skills library: brainstorming, writing and executing plans, test-driven development, systematic debugging, code review, git worktrees. | `/plugin install superpowers@mb-ai-marketplace` | `npx skills add obra/superpowers` |
+
+To suggest another one: add an entry with a `github` source to `.claude-plugin/marketplace.json` (see "Adding a
+suggested skill" below) and a row to this table.
+
 ## Installing
 
 Add the marketplace once, then install the plugins you want:
@@ -111,6 +124,26 @@ A plugin can also hold `agents/`, `commands/`, `hooks/` and an `.mcp.json`, next
 5. Add a `README.md` for the skill: what it does, prerequisites (tools, MCP servers), settings, what is and is not
    verified.
 6. List the skill in the plugin's `README.md` and bump the `version` in its `plugin.json`.
+
+## Adding a suggested skill
+
+1. Check that the upstream repo is a Claude Code plugin (it has `.claude-plugin/plugin.json`) and that its license
+   allows use. Find the skills.sh install command on its [skills.sh](https://skills.sh) page.
+2. Add an entry to `.claude-plugin/marketplace.json` that points to the upstream repo, without a `version` (the
+   upstream `plugin.json` decides it):
+
+   ```json
+   {
+     "name": "superpowers",
+     "source": { "source": "github", "repo": "obra/superpowers" },
+     "description": "Suggested, third-party (obra/superpowers, MIT): ...",
+     "category": "development",
+     "homepage": "https://github.com/obra/superpowers"
+   }
+   ```
+
+3. Add a row to the "Suggested skills" table in this README.
+4. Check the result with `claude plugin validate --strict .`.
 
 ## Adding a plugin
 
