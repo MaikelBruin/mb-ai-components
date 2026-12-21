@@ -36,16 +36,17 @@ Adopting the skill for a project: `README.md`.
 
 ### 1. Load the settings and resolve the source
 
-**Tools.** Local mode needs only file access (Read, Bash). GitLab CI mode needs the GitLab MCP tools named in
-`references/gitlab-ci.md`. A tracker lookup needs the tools the settings name. If a tool's schema is not loaded, load it
-first with ToolSearch (`select:<name>,<name>`). If a needed server is not connected or not authenticated, stop and tell
+**Tools.** Local mode needs only file access (reading files, a shell). GitLab CI mode needs the GitLab MCP tools named
+in `references/gitlab-ci.md`. A tracker lookup needs the tools the settings name. If a tool is deferred (its schema not
+loaded yet), load it first; in Claude Code that is ToolSearch (`select:<name>,<name>`). If a needed server is not connected or not authenticated, stop and tell
 the user, except for the tracker: without it the skill still works and reports issue statuses as unknown.
 
 **Settings.** The settings file is plain prose; its sections are in `templates/config.template.md` (all optional):
 defaults, CI, variants, known bugs, retest.
 
-1. The repo's own config, `.claude/allure-test-suite-analysis.config.md`, if it exists: in local mode in the current
-   directory, in GitLab CI mode in the analyzed repo (`references/gitlab-ci.md`).
+1. The repo's own config, `.claude/allure-test-suite-analysis.config.md`, or if that does not exist
+   `.agents/allure-test-suite-analysis.config.md`: in local mode in the current directory, in GitLab CI mode in the
+   analyzed repo (`references/gitlab-ci.md`). If both exist, use the `.claude/` one.
 2. Otherwise the file given as `fallback-config=<path>`, read as its own opening paragraph says.
 3. Otherwise the built-in defaults: no variants, no tracker lookup, no open-issue label, no rerun data.
 

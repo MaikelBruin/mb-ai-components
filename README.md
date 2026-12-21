@@ -1,7 +1,9 @@
 # mb-ai-components
 
-A collection of generic, reusable AI components for [Claude Code](https://claude.com/claude-code): skills, plugins and
-more, distributed through the `mb-ai-marketplace` plugin marketplace. The components contain no project-specific facts:
+A collection of generic, reusable AI components: skills, plugins and more. They are packaged as
+[Claude Code](https://claude.com/claude-code) plugins and distributed through the `mb-ai-marketplace` plugin
+marketplace, but the skills themselves follow the open [Agent Skills](https://agentskills.io) format and also work in
+other AI agents (see [Using the skills with other agents](#using-the-skills-with-other-agents)). The components contain no project-specific facts:
 everything specific to a project (names, CI jobs, issue tracker, ...) comes from a small settings file that you keep in
 your own project.
 
@@ -35,6 +37,27 @@ The skill's `README.md` and its `templates/` folder explain which one.
 A skill is a folder containing a `SKILL.md`. You can also copy one skill folder to `~/.claude/skills/` (all your
 projects) or `<project>/.claude/skills/` (one project, can be committed) and restart Claude Code. Install a skill in one
 place only, otherwise it is registered twice.
+
+## Using the skills with other agents
+
+The plugin and marketplace files (`.claude-plugin/`) are Claude Code-only, but each skill folder is a plain
+[Agent Skills](https://agentskills.io) skill: a `SKILL.md` with `name` and `description` front matter, plus
+`references/` and `templates/` that it loads when needed. Agents that support Agent Skills can use it as it is:
+
+1. Copy the skill folder (for example `plugins/test-automation/skills/allure-test-suite-analysis/`) into the skills
+   directory of your agent, at user level or in your project. Examples: `.agents/skills/` (OpenAI Codex),
+   `.github/skills/` (GitHub Copilot), `.gemini/skills/` (Gemini CLI), `.cursor/skills/` (Cursor). Check your agent's
+   documentation for the current location.
+2. Invoke it by name (`allure-test-suite-analysis`) or let the agent pick it up from its description, as that agent
+   does for skills.
+3. Put the skill's settings file in `.agents/` instead of `.claude/` if you prefer an agent-neutral location; the
+   skills look in both (see each skill's `README.md`).
+
+An agent without skills support can still follow a skill: point it at the `SKILL.md`, for example from your project's
+`AGENTS.md` ("To analyze an Allure report, follow `<path>/SKILL.md`").
+
+Skills are written to be agent-neutral. Where a step names a Claude Code tool (such as ToolSearch), other agents use
+their own equivalent.
 
 ## Using a skill
 
@@ -82,6 +105,8 @@ A plugin can also hold `agents/`, `commands/`, `hooks/` and an `.mcp.json`, next
    ```
 
 3. Keep the skill generic. Put project facts in a settings file with a template under `templates/`, never in the skill.
+   Keep it agent-neutral too: describe what to do, not which Claude Code tool to call, and read the settings file from
+   `.claude/` and `.agents/`.
 4. Move bulky detail into `references/` and point to it from `SKILL.md`.
 5. Add a `README.md` for the skill: what it does, prerequisites (tools, MCP servers), settings, what is and is not
    verified.

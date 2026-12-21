@@ -1,6 +1,6 @@
 {
   "name": "test-automation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skills that assist testing efforts, such as triaging the failures of an Allure test report.",
   "author": {
     "name": "MaikelBruin"
