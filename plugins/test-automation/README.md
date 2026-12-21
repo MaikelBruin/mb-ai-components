@@ -3,6 +3,9 @@
 A Claude Code plugin with generic skills that assist testing efforts. The skills contain no project-specific facts:
 everything specific to a project comes from a small settings file that you keep in your own project.
 
+The skills follow the open [Agent Skills](https://agentskills.io) format, so they also work in other agents: copy a skill
+folder into that agent's skills directory (see the root [README](../../README.md#using-the-skills-with-other-agents)).
+
 ## Install
 
 ```text

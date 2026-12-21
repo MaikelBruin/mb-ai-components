@@ -1,6 +1,6 @@
 # allure-test-suite-analysis: adoption guide
 
-For whoever (a person or a Claude Code instance) sets this skill up for a project. `SKILL.md` is what the skill
+For whoever (a person or an AI agent) sets this skill up for a project. `SKILL.md` is what the skill
 follows when it runs; this file is about **using it on a new project**.
 
 ## What it does
@@ -33,6 +33,11 @@ Installed as a plugin, its name is **`test-automation:allure-test-suite-analysis
 name a wrapper skill must pass to the Skill tool. You can also copy the folder to `~/.claude/skills/` (all projects) or
 to a project's `.claude/skills/` and restart Claude Code; then the name is plain `allure-test-suite-analysis`.
 
+**Other agents.** The skill is a plain [Agent Skills](https://agentskills.io) folder, so agents that support that
+format (for example OpenAI Codex, GitHub Copilot, Gemini CLI, Cursor) can use it: copy the folder into the agent's
+skills directory. Where `SKILL.md` names a Claude Code tool (ToolSearch), use the agent's own equivalent. The MCP tool
+names below (`mcp__GitLab__...`) are how Claude Code names them; other agents may name the same tools differently.
+
 ## Settings
 
 All project facts live in a settings file, never in the skill. Its sections (all optional) are in
@@ -40,8 +45,9 @@ All project facts live in a settings file, never in the skill. Its sections (all
 
 Which file is used, first match wins and files are never merged:
 
-1. `.claude/allure-test-suite-analysis.config.md` of the analyzed project (the current directory in local mode; the
-   project's `ref` branch on GitLab in GitLab CI mode).
+1. `.claude/allure-test-suite-analysis.config.md` of the analyzed project, or if that does not exist
+   `.agents/allure-test-suite-analysis.config.md` (the agent-neutral location). Looked up in the current directory in
+   local mode, and on the project's `ref` branch on GitLab in GitLab CI mode.
 2. The file passed as `fallback-config=<path>`.
 3. The built-in defaults: no variants, no tracker lookup, no open-issue label, no rerun data.
 
@@ -57,7 +63,7 @@ The report mentions the settings only when the project's own config was used.
 
 MCP tools are often *deferred*: their schemas are not loaded until you load them with ToolSearch
 (`select:mcp__GitLab__list_pipelines,mcp__GitLab__get_pipeline,...`). Do that before the first call. Check connections
-with `/mcp`.
+with `/mcp`. Other agents have their own way to list and load MCP tools.
 
 ## Assumptions about the project (check them on a new project)
 
@@ -76,13 +82,14 @@ with `/mcp`.
 
 1. Install the skill (see "Where it lives"). Install it in one place only (user level or project level), so it is
    not registered twice.
-2. Copy `templates/config.template.md` to `.claude/allure-test-suite-analysis.config.md` and fill in the sections the
+2. Copy `templates/config.template.md` to `.claude/allure-test-suite-analysis.config.md` (or
+   `.agents/allure-test-suite-analysis.config.md`) and fill in the sections the
    project needs. The templates are in this skill's folder: `plugins/test-automation/skills/allure-test-suite-analysis/templates/` in this
    repo (the base directory is printed when the skill loads). Ask the project owner for what you cannot see (tracker
    query, variants, open-issue label).
 3. For GitLab CI mode, merge the config to the project's `ref` branch (a remote analysis with `repo=` reads it from
    there).
-4. Add a pointer to the skill and the config in the project's `CLAUDE.md`.
+4. Add a pointer to the skill and the config in the project's `CLAUDE.md` or `AGENTS.md`.
 5. Run the first-run checklist below.
 
 ## First-run checklist (do this before trusting a verdict on a new project)

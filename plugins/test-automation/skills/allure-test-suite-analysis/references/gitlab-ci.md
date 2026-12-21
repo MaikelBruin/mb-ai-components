@@ -6,7 +6,7 @@ the retest layout are **not** fixed by this skill: they come from the `CI` and `
 
 ## Tools and rules
 
-GitLab MCP tools (schemas usually deferred, load them with ToolSearch): `mcp__GitLab__list_pipelines`, `get_pipeline`,
+GitLab MCP tools (schemas usually deferred: load them first, in Claude Code with ToolSearch; other agents may name these tools differently): `mcp__GitLab__list_pipelines`, `get_pipeline`,
 `get_job`, `get_artifact_file`, `list_commits`, `get_repository_file`, `get_project`. Names are those of the GitLab MCP
 server; adapt them if yours differs. `get_pipeline` and `get_job` take `include` as a JSON **array** with one item
 (`["jobs"]`, `["artifacts"]`, `["log"]`); `get_artifact_file` takes `project_id`, `job_id`, `artifact_path`,
@@ -25,7 +25,8 @@ Arguments: `[env] [suite] [pipeline-id] [repo=<GitLab project path>]`.
 
 - With `repo=<path>`: that GitLab project, whatever the current checkout is. Read its files from GitLab, ref `ref` of the
   settings (default `main`), with `get_repository_file`: `.gitlab-ci.yml` (only the top, `limit: 60`, which holds
-  `spec:inputs`) and `.claude/allure-test-suite-analysis.config.md`. The project web URL comes from `get_project`.
+  `spec:inputs`) and the config (`.claude/allure-test-suite-analysis.config.md`, else
+  `.agents/allure-test-suite-analysis.config.md`; a missing file is not an error). The project web URL comes from `get_project`.
 - Without `repo=`: the repo of the current checkout. The GitLab project path is `gitlab-project` from the settings if it
   has one, otherwise the `origin` remote without host and `.git` (`git remote get-url origin`); if GitLab says the
   project does not exist, ask the user for the path. Read `.gitlab-ci.yml` and the config from the checkout.

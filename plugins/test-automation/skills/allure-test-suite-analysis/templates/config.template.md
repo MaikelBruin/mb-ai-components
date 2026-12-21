@@ -1,6 +1,7 @@
 # Config for the `allure-test-suite-analysis` skill: <project name>
 
-Copy this file to `.claude/allure-test-suite-analysis.config.md` in the project and fill it in. The skill reads it in
+Copy this file to `.claude/allure-test-suite-analysis.config.md` in the project (or to
+`.agents/allure-test-suite-analysis.config.md`, the agent-neutral location; `.claude/` wins if both exist) and fill it in. The skill reads it in
 step 1 as plain text (it is prose, not parsed): keep the section titles, replace the placeholders, and delete notes in
 angle brackets. **Every section is optional.** A missing section switches that one feature off; the fallback is given in
 each section. If the whole file is missing, the skill uses the file given as `fallback-config=<path>`, if any, and
