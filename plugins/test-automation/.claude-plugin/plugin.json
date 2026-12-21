@@ -1,0 +1,11 @@
+{
+  "name": "test-automation",
+  "version": "0.1.0",
+  "description": "Skills that assist testing efforts, such as triaging the failures of an Allure test report.",
+  "author": {
+    "name": "MaikelBruin"
+  },
+  "repository": "https://github.com/MaikelBruin/mb-ai-components",
+  "license": "GPL-3.0-only",
+  "keywords": ["testing", "test-automation", "allure", "triage"]
+}

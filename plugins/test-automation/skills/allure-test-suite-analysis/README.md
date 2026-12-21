@@ -21,9 +21,17 @@ Add `fallback-config=<path>` to either to supply settings for a project that has
 
 ## Where it lives
 
-The skill lives in `skills/allure-test-suite-analysis/` of this repo. Its name is **`allure-test-suite-analysis`**: that
-is the slash command and the name a wrapper skill must pass to the Skill tool. To install it, copy the folder to
-`~/.claude/skills/` (all projects) or to a project's `.claude/skills/`, then restart Claude Code.
+The skill lives in `plugins/test-automation/skills/allure-test-suite-analysis/` of this repo and ships with the
+`test-automation` plugin of the `mb-ai-marketplace` marketplace. Install it as a plugin:
+
+```text
+/plugin marketplace add MaikelBruin/mb-ai-components
+/plugin install test-automation@mb-ai-marketplace
+```
+
+Installed as a plugin, its name is **`test-automation:allure-test-suite-analysis`**: that is the slash command and the
+name a wrapper skill must pass to the Skill tool. You can also copy the folder to `~/.claude/skills/` (all projects) or
+to a project's `.claude/skills/` and restart Claude Code; then the name is plain `allure-test-suite-analysis`.
 
 ## Settings
 
@@ -69,7 +77,7 @@ with `/mcp`.
 1. Install the skill (see "Where it lives"). Install it in one place only (user level or project level), so it is
    not registered twice.
 2. Copy `templates/config.template.md` to `.claude/allure-test-suite-analysis.config.md` and fill in the sections the
-   project needs. The templates are in this skill's folder: `skills/allure-test-suite-analysis/templates/` in this
+   project needs. The templates are in this skill's folder: `plugins/test-automation/skills/allure-test-suite-analysis/templates/` in this
    repo (the base directory is printed when the skill loads). Ask the project owner for what you cannot see (tracker
    query, variants, open-issue label).
 3. For GitLab CI mode, merge the config to the project's `ref` branch (a remote analysis with `repo=` reads it from
