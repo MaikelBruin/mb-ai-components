@@ -1,5 +1,7 @@
 # mb-ai-components
 
+[![Validate plugins](https://github.com/MaikelBruin/mb-ai-components/actions/workflows/validate-plugins.yml/badge.svg)](https://github.com/MaikelBruin/mb-ai-components/actions/workflows/validate-plugins.yml)
+
 A collection of generic, reusable AI components: skills, plugins and more. They are packaged as
 [Claude Code](https://claude.com/claude-code) plugins and distributed through the `mb-ai-marketplace` plugin
 marketplace, but the skills themselves follow the open [Agent Skills](https://agentskills.io) format and also work in
