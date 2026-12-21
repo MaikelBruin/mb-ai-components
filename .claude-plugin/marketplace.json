@@ -1,0 +1,17 @@
+{
+  "name": "mb-ai-marketplace",
+  "owner": {
+    "name": "MaikelBruin"
+  },
+  "metadata": {
+    "description": "Generic, reusable AI components for Claude Code: skills, plugins and more."
+  },
+  "plugins": [
+    {
+      "name": "test-automation",
+      "source": "./plugins/test-automation",
+      "description": "Skills that assist testing efforts, such as triaging the failures of an Allure test report.",
+      "category": "testing"
+    }
+  ]
+}

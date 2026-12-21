@@ -1,57 +1,48 @@
-# mb-ai-skills
+# mb-ai-components
 
-A collection of generic, reusable AI skills for [Claude Code](https://claude.com/claude-code), focused on assisting
-testing efforts. The skills contain no project-specific facts: everything specific to a project (names, CI jobs, issue
-tracker, ...) comes from a small settings file that you keep in your own project.
+A collection of generic, reusable AI components for [Claude Code](https://claude.com/claude-code): skills, plugins and
+more, distributed through the `mb-ai-marketplace` plugin marketplace. The components contain no project-specific facts:
+everything specific to a project (names, CI jobs, issue tracker, ...) comes from a small settings file that you keep in
+your own project.
 
-Use the skills as they are, or treat this repo as a reference for writing your own.
+Use the components as they are, or treat this repo as a reference for writing your own.
 
-## Skills
+## Plugins
 
-| Skill | What it does |
+| Plugin | What it contains |
 | --- | --- |
-| [`allure-test-suite-analysis`](skills/allure-test-suite-analysis/) | Reads the Allure 2 report of one test suite run (a local directory or the artifacts of a GitLab CI pipeline) and classifies every failed scenario as hiccup, flaky, known (tracked), test data, product defect or broken test, with evidence and a confidence level. Read-only. |
+| [`test-automation`](plugins/test-automation/) | Skills that assist testing efforts. [`allure-test-suite-analysis`](plugins/test-automation/skills/allure-test-suite-analysis/) reads the Allure 2 report of one test suite run (a local directory or the artifacts of a GitLab CI pipeline) and classifies every failed scenario as hiccup, flaky, known (tracked), test data, product defect or broken test, with evidence and a confidence level. Read-only. |
 
-Each skill has its own `README.md` with prerequisites, settings and a first-run checklist.
+Each plugin has its own `README.md`, and each skill has a `README.md` with prerequisites, settings and a first-run
+checklist.
 
-## Installing a skill
+## Installing
 
-A skill is a folder containing a `SKILL.md`. Claude Code finds skills in these places:
+Add the marketplace once, then install the plugins you want:
 
-| Scope | Location |
-| --- | --- |
-| All your projects | `~/.claude/skills/<skill-name>/` |
-| One project (can be committed so the whole team gets it) | `<project>/.claude/skills/<skill-name>/` |
-
-Install a skill by copying its folder from `skills/` to one of those locations. Install it in one place only, otherwise
-it is registered twice.
-
-```bash
-git clone https://github.com/MaikelBruin/mb-ai-skills.git
-cd mb-ai-skills
-
-# for all your projects
-mkdir -p ~/.claude/skills
-cp -r skills/allure-test-suite-analysis ~/.claude/skills/
-
-# or for one project
-mkdir -p <project>/.claude/skills
-cp -r skills/allure-test-suite-analysis <project>/.claude/skills/
+```text
+/plugin marketplace add MaikelBruin/mb-ai-components
+/plugin install test-automation@mb-ai-marketplace
 ```
 
-Restart Claude Code afterwards. To receive updates, `git pull` in your clone and copy the folder again. Or, if you
-prefer, link the folder instead of copying it (on Windows, creating symlinks needs Developer Mode or an elevated shell).
+Update later with `/plugin marketplace update mb-ai-marketplace`.
 
-Then configure the skill for your project: most skills read a settings file from your project's `.claude/` directory.
+Then configure the skills for your project: most skills read a settings file from your project's `.claude/` directory.
 The skill's `README.md` and its `templates/` folder explain which one.
+
+### Installing a single skill without the plugin
+
+A skill is a folder containing a `SKILL.md`. You can also copy one skill folder to `~/.claude/skills/` (all your
+projects) or `<project>/.claude/skills/` (one project, can be committed) and restart Claude Code. Install a skill in one
+place only, otherwise it is registered twice.
 
 ## Using a skill
 
 Skills are invoked by name as a slash command, or Claude picks them up when your request matches the skill's
-description.
+description. Skills installed through a plugin are namespaced by the plugin name:
 
 ```text
-/allure-test-suite-analysis report=./allure-report
+/test-automation:allure-test-suite-analysis report=./allure-report
 ```
 
 See the skill's `README.md` for its arguments and modes.
@@ -59,19 +50,27 @@ See the skill's `README.md` for its arguments and modes.
 ## Repository layout
 
 ```text
-skills/
-  <skill-name>/
-    SKILL.md          what Claude follows when the skill runs (front matter: name, description)
-    README.md         for humans: what it does, prerequisites, adopting it for a new project
-    references/       detail files that SKILL.md loads only when needed
-    templates/        starting points for the settings file a project fills in
+.claude-plugin/
+  marketplace.json      the mb-ai-marketplace catalog: lists every plugin in plugins/
+plugins/
+  <plugin-name>/
+    .claude-plugin/
+      plugin.json       plugin manifest (name, version, description)
+    README.md           what the plugin contains and how to install it
+    skills/
+      <skill-name>/
+        SKILL.md        what Claude follows when the skill runs (front matter: name, description)
+        README.md       for humans: what it does, prerequisites, adopting it for a new project
+        references/     detail files that SKILL.md loads only when needed
+        templates/      starting points for the settings file a project fills in
 ```
 
-Only `SKILL.md` is required. The rest keeps `SKILL.md` short and the skill easy to adopt.
+A plugin can also hold `agents/`, `commands/`, `hooks/` and an `.mcp.json`, next to `skills/`.
 
 ## Adding a skill
 
-1. Create `skills/<skill-name>/SKILL.md`. The folder name must equal the `name` in the front matter.
+1. Pick the plugin it belongs to, or add a new one (see below). Create
+   `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`. The folder name must equal the `name` in the front matter.
 2. Write the front matter. The `description` decides when Claude uses the skill, so say *when* to use it, not only what
    it does:
 
@@ -86,7 +85,14 @@ Only `SKILL.md` is required. The rest keeps `SKILL.md` short and the skill easy 
 4. Move bulky detail into `references/` and point to it from `SKILL.md`.
 5. Add a `README.md` for the skill: what it does, prerequisites (tools, MCP servers), settings, what is and is not
    verified.
-6. Add the skill to the table in this README.
+6. List the skill in the plugin's `README.md` and bump the `version` in its `plugin.json`.
+
+## Adding a plugin
+
+1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` with at least a `name`, and a `README.md`.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<plugin-name>"`.
+3. Add the plugin to the table in this README.
+4. Check the result with `claude plugin validate .`.
 
 Contributions are welcome: open an issue or a pull request.
 
